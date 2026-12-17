@@ -624,6 +624,15 @@ main.wrap{max-width:none;margin:0;padding:0}
 .hp-tile-kicker{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8A9698;margin-bottom:10px}
 .hp-tile-a .hp-tile-kicker{color:#8BA0A5}
 .hp-tile-kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--volt)}
+.hp-stamp{
+  position:absolute;top:18px;right:20px;z-index:3;
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:5px 9px;border:2px solid currentColor;border-radius:4px;
+  outline:1px solid currentColor;outline-offset:2px;color:var(--night);
+  font-family:var(--font-display);font-size:17px;line-height:1;letter-spacing:.14em;
+  transform:rotate(-8deg);opacity:.8;pointer-events:none;white-space:nowrap;
+}
+.hp-tile-a .hp-stamp{color:var(--volt)}
 .hp-tile h3{font-size:25px;line-height:1.2;letter-spacing:-.02em}
 .hp-tile-a h3{font-size:32px;color:var(--paper)}
 .hp-tile-caption{font-size:13px;color:var(--muted);margin-top:8px;max-width:400px}
@@ -709,14 +718,21 @@ main.wrap{max-width:none;margin:0;padding:0}
 
 /* -------- 共用：首页的口袋建议卡 -------- */
 .rx-list{margin-top:18px;display:grid;gap:10px}
-.rx{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.62);border:1px solid rgba(7,30,45,.08);border-radius:16px;padding:12px 13px;min-width:0}
-.rx-num{font-family:var(--font-num);font-weight:800;font-size:28px;color:#92A25C;line-height:1;flex:none}
+.rx{display:flex;align-items:flex-start;gap:12px;background:rgba(255,255,255,.62);border:1px solid rgba(7,30,45,.08);border-radius:16px;padding:12px 13px;min-width:0}
+.rx-num{font-family:var(--font-num);font-weight:800;font-size:28px;color:#92A25C;line-height:1;flex:none;margin-top:2px}
 .rx-ico{width:38px;height:38px;border-radius:12px;background:var(--night);color:var(--volt);display:grid;place-items:center;flex:none}
 .rx-ico svg{width:20px;height:20px}
-.rx-txt{flex:1;min-width:0}
-.rx-txt b{display:block;font-size:13.5px;line-height:1.35}
-.rx-txt span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11px;color:#788683;margin-top:2px;line-height:1.45}
-.rx-tag{flex:none;font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;border:1px solid #CBD6AA;color:#5F6D35;border-radius:999px;padding:3px 7px;white-space:nowrap}
+.rx-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.rx-action{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;font-weight:500;color:var(--ink-2);line-height:1.5}
+.rx-more{margin-top:1px}
+.rx-more summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.rx-more summary::-webkit-details-marker{display:none}
+.rx-more summary::after{content:"＋";font-weight:700;color:#8A9A62}
+.rx-more[open] summary::after{content:"－"}
+.rx-why{margin-top:6px;font-size:11.5px;color:var(--muted);line-height:1.55;background:rgba(255,255,255,.55);border:1px solid rgba(7,30,45,.08);border-radius:10px;padding:8px 10px}
+.rx-why b{display:block;color:var(--ink);font-size:11.5px;margin-bottom:2px}
+.rx-why p{margin:0}
+.rx-tag{flex:none;align-self:flex-start;font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;border:1px solid #CBD6AA;color:#5F6D35;border-radius:999px;padding:3px 7px;white-space:nowrap}
 .rx-empty{font-size:12.5px;color:var(--muted);padding:10px 0}
 
 /* =========================================================
@@ -835,6 +851,11 @@ main.wrap{max-width:none;margin:0;padding:0}
 .rp-empty{padding:18px 20px;border:1px dashed var(--line-strong);border-radius:20px;color:var(--muted);font-size:13px;background:var(--card)}
 .rp-rule-code{font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:.04em;margin-top:8px}
 .rp-table-wrap{overflow-x:auto}
+.train-link{display:inline-flex;align-items:flex-end;gap:4px;font-size:11.5px;font-weight:700;line-height:1.4;color:var(--night);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(7,30,45,.35);width:fit-content}
+.train-link:hover{text-decoration-color:currentColor}
+.train-link span{font-family:var(--font-num);font-size:15px;line-height:1;text-decoration:none}
+.rp-rx .train-link{margin-top:12px}
+.rp-secondary .train-link{margin-top:8px}
 
 .rp-rx-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
 .rp-rx{
@@ -847,7 +868,7 @@ main.wrap{max-width:none;margin:0;padding:0}
 .rp-rx-ico svg{width:20px;height:20px}
 .rp-rx-tag{margin-left:auto;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.06em;border:1px solid #CBD6AA;color:#5F6D35;border-radius:999px;padding:4px 9px;white-space:nowrap}
 .rp-rx h3{font-size:18px;line-height:1.4;letter-spacing:-.01em;margin-bottom:7px;font-weight:700}
-.rp-rx-action{font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.rp-rx-action{font-size:14.5px;line-height:1.65;color:var(--ink-2);font-weight:500}
 .rp-rx-more{margin-top:14px;border-color:rgba(7,30,45,.12);background:rgba(255,255,255,.48)}
 .rp-rx-more summary{font-size:12px;padding:9px 12px}
 .rp-rx-more .rp-fold-body{font-size:12px;line-height:1.7;color:var(--ink-2)}
@@ -864,6 +885,8 @@ main.wrap{max-width:none;margin:0;padding:0}
 .rp-secondary h4{font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:7px}
 .rp-secondary p{font-size:12.5px;color:var(--ink-2);line-height:1.65;margin-top:3px}
 .rp-secondary small{display:block;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}
+.rp-secondary-action{font-size:13px;color:var(--ink-2);line-height:1.65;margin:0}
+.rp-secondary .rp-rx-more{margin-top:8px}
 
 .rp-fold{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
 .rp-fold + .rp-fold{margin-top:8px}
@@ -887,6 +910,37 @@ main.wrap{max-width:none;margin:0;padding:0}
 .rp-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:56px}
 .rp-actions .btn-v2{padding:12px 22px;font-size:14px}
 .rp-disclaimer{font-size:11.5px;color:var(--muted);line-height:1.65;margin-top:18px;padding-bottom:10px}
+
+/* -------- 训练指导（P6） -------- */
+#view-training{max-width:1000px;margin:0 auto;padding:28px 20px 72px}
+.tg-back{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);text-decoration:none;margin-bottom:18px}
+.tg-back:hover{color:var(--ink)}
+.tg-kicker{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.tg-kicker::before{content:"";width:7px;height:7px;border-radius:1px;background:var(--volt)}
+.tg-title{font-size:clamp(36px,5vw,56px);line-height:1.12;letter-spacing:-.03em;font-weight:900;margin:14px 0 12px;color:var(--ink);overflow-wrap:anywhere}
+.tg-lead{font-size:15.5px;line-height:1.7;color:var(--muted);max-width:690px}
+.tg-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:16px}
+.tg-meta .chip{flex:none;background:var(--paper-2);color:var(--ink-2);border:1px solid var(--line)}
+.tg-rule-code{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted)}
+.tg-source{font-size:12px;color:var(--muted)}
+.tg-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 20px 50px rgba(7,30,45,.06);margin-top:22px}
+.tg-prescription{background:var(--night);color:var(--paper);border-radius:18px;padding:18px 20px}
+.tg-prescription span{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;color:var(--volt);text-transform:uppercase}
+.tg-prescription p{font-size:14px;line-height:1.7;color:#D7E2E3;margin-top:7px}
+.tg-card h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:26px 0 0}
+.tg-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px;counter-reset:tgstep}
+.tg-step{position:relative;padding-left:44px;counter-increment:tgstep}
+.tg-step::before{content:counter(tgstep,decimal-leading-zero);position:absolute;left:0;top:-1px;font-family:var(--font-num);font-weight:800;font-size:28px;line-height:1;color:#C5BCA7}
+.tg-step b{display:block;font-size:14px;color:var(--ink);margin-bottom:3px}
+.tg-step p{font-size:13px;line-height:1.68;color:var(--ink-2);margin:0}
+.tg-info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.tg-info{background:var(--paper);border:1px solid var(--line-2);border-radius:14px;padding:14px 15px}
+.tg-info span{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tg-info p{font-size:12px;line-height:1.65;color:var(--ink-2);margin-top:5px}
+.tg-safety{margin-top:20px}
+.tg-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.tg-actions .btn-v2{padding:11px 20px;font-size:13.5px}
+.tg-note{font-size:11.5px;line-height:1.65;color:var(--muted);margin-top:18px}
 
 /* -------- 响应式 -------- */
 @media (max-width:1080px){
@@ -939,6 +993,7 @@ main.wrap{max-width:none;margin:0;padding:0}
   .hp-tile-a,.hp-tile-b,.hp-tile-c,.hp-tile-d,.hp-tile-e{grid-column:span 1}
   .hp-tile{padding:22px;border-radius:20px}
   .hp-tile-a{min-height:0}
+  .hp-stamp{top:14px;right:16px;font-size:14px;padding:4px 7px}
   .bm-wrap{grid-template-columns:1fr;gap:4px}
   .bm-svg{height:280px}
   .bm-list{gap:12px}
@@ -976,7 +1031,12 @@ main.wrap{max-width:none;margin:0;padding:0}
   .rp-rx-grid{grid-template-columns:1fr}
   .rp-actions{margin-top:36px}
   .rp-actions .btn-v2{width:100%}
-  #view-survey,#view-history,#view-help{padding:18px 14px 64px}
+  #view-survey,#view-history,#view-help,#view-training{padding:18px 14px 64px}
+  .tg-title{font-size:34px}
+  .tg-card{padding:22px;border-radius:20px}
+  .tg-info-grid{grid-template-columns:1fr}
+  .tg-step{padding-left:38px}
+  .tg-actions .btn-v2{width:100%}
 }
 
 /* -------- 打印：结果页直接可交 -------- */
@@ -1053,7 +1113,7 @@ main.wrap{max-width:none;margin:0;padding:0}
         <div class="hp-hero-copy">
           <span class="hp-eyebrow">赛前自评 · 约 6 分钟</span>
           <h1>先看清风险，<br>再<em>上场</em>。</h1>
-          <p class="hp-lead">给大学生足球爱好者的一份<b>赛前身体报告</b>。<br>35 道题，看清风险，改对两件事。</p>
+          <p class="hp-lead">给大学生足球爱好者的一份<b>赛前身体报告</b>。</p>
           <div class="hp-cta-row">
             <button class="btn-v2 btn-v2-primary" id="btn-start">开始评估 <span class="arr">→</span></button>
             <a class="btn-v2 btn-v2-ghost" href="#/sample">查看示例报告</a>
@@ -1105,7 +1165,8 @@ main.wrap{max-width:none;margin:0;padding:0}
         <div class="hp-bento">
           <article class="hp-tile hp-tile-a">
             <svg class="hp-tile-pitch" viewBox="0 0 440 440" fill="none" aria-hidden="true"><circle cx="220" cy="220" r="190"/><line x1="30" y1="220" x2="410" y2="220"/><path class="dash" d="M40 390C150 350 150 150 300 120s70-40 90-80"/></svg>
-            <div class="hp-tile-kicker">部位风险 · 示例</div>
+            <span class="hp-stamp" aria-label="示例数据">示例</span>
+            <div class="hp-tile-kicker">部位风险</div>
             <h3>四个部位，<br>一眼看清</h3>
             <p class="hp-tile-caption">由既往伤史、近期症状和动作习惯综合折算。</p>
             <div class="bm-wrap" id="home-body-map"></div>
@@ -1116,16 +1177,18 @@ main.wrap{max-width:none;margin:0;padding:0}
           </article>
 
           <article class="hp-tile hp-tile-b">
-            <div class="hp-tile-kicker">六维得分 · 示例</div>
+            <span class="hp-stamp" aria-label="示例数据">示例</span>
+            <div class="hp-tile-kicker">六维得分</div>
             <h3>强项与短板，<br>一眼对比</h3>
             <div class="radar-box" id="home-radar"></div>
             <div class="radar-note" id="home-radar-note"></div>
           </article>
 
           <article class="hp-tile hp-tile-c">
-            <div class="hp-tile-kicker">行动建议 · 示例</div>
+            <span class="hp-stamp" aria-label="示例数据">示例</span>
+            <div class="hp-tile-kicker">行动建议</div>
             <h3>最该先改的两件事</h3>
-            <p class="hp-tile-caption">每条建议，都能追溯到一个题项与一条依据。</p>
+            <p class="hp-tile-caption">只写今天能做的动作；依据按需展开。</p>
             <div class="rx-list" id="home-advice"></div>
           </article>
 
@@ -1243,6 +1306,9 @@ main.wrap{max-width:none;margin:0;padding:0}
       <div class="card" style="padding:4px 6px" id="rule-table"></div>
     </div>
   </section>
+
+  <!-- P6 训练指导 -->
+  <section class="view" id="view-training" hidden></section>
 
 </main>
 
@@ -2730,11 +2796,11 @@ main.wrap{max-width:none;margin:0;padding:0}
   }
 
   /* ================= 路由 ================= */
-  const VIEWS = ['home', 'survey', 'result', 'history', 'help'];
+  const VIEWS = ['home', 'survey', 'result', 'history', 'help', 'training'];
 
   function show(view) {
     VIEWS.forEach((v) => { $(`#view-${v}`).hidden = v !== view; });
-    const navKey = view === 'result' ? 'home' : view;
+    const navKey = view === 'result' ? 'home' : view === 'training' ? 'help' : view;
     $$('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.nav === navKey));
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   }
@@ -2758,6 +2824,9 @@ main.wrap{max-width:none;margin:0;padding:0}
       }
     } else if (head === 'history') {
       show('history'); renderHistory();
+    } else if (head === 'training') {
+      show('training');
+      renderTraining(arg);
     } else if (head === 'help') {
       show('help'); renderHelp();
     } else {
@@ -2991,6 +3060,134 @@ main.wrap{max-width:none;margin:0;padding:0}
     D6: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>',
   };
 
+  /* 与建议规则对应的具体训练指导；只给需要动作细节的规则配置。 */
+  const TRAINING_GUIDES = {
+    'R-D2-01': {
+      focus: '让反复受伤的部位重新具备承受训练和对抗的能力。',
+      steps: [
+        { name: '先停掉高风险动作', detail: '同一部位伤过 2 次以上，先停掉高强度变向、冲刺和对抗；不要带痛硬撑。' },
+        { name: '做单侧离心强化', detail: '腘绳肌做过伤的做北欧挺 2 组 × 5 次起步；内收肌做哥本哈根内收 2 组 × 5 次；小腿做单腿提踵 2 组 × 8 次/侧。离心下放放慢到 3 秒。' },
+        { name: '练满 4—8 周', detail: '每周 2 次，两次间隔至少 48 小时；训练中和次日疼痛都不应明显加重。' },
+        { name: '逐级回到对抗', detail: '先慢跑和直线跑，再到变向、急停和对抗；每一步都要无痛、动作稳定。' },
+      ],
+      schedule: '每周 2 次专项力量，连续 4—8 周。',
+      progress: '力量稳定、痛感消失后，先加 1—2 次/组或动作幅度，再加速度与对抗。',
+      caution: '锐痛、肿胀、打软腿或次日疼痛明显加重时停止训练，先做康复评估。',
+    },
+    'R-D3-01': {
+      focus: '用离心训练提升腘绳肌、内收肌和臀腿力量。',
+      steps: [
+        { name: '先热身', detail: '快走或慢跑 5 分钟，再做髋、踝动态活动 5 分钟；不要用长时间静态拉伸代替热身。' },
+        { name: '腘绳肌：北欧挺', detail: '跪姿固定脚踝，身体缓慢前倾，离心下放约 3 秒，手撑地后推回。2 组 × 5 次起步。' },
+        { name: '内收肌：哥本哈根内收', detail: '侧卧，上方腿内侧发力夹住凳子或软垫，抬起身体；每侧 2 组 × 5 次。' },
+        { name: '臀腿：分腿蹲 + 单腿硬拉', detail: '各 3 组 × 8 次/侧；离心下放放慢到 3 秒，膝盖对准第二脚趾。' },
+      ],
+      schedule: '每周 2 次，两次至少隔 48 小时；连续 4—8 周。',
+      progress: '动作稳定且次日酸痛不明显加重，再每组加 1—2 次或小幅增加幅度/负重。',
+      caution: '出现锐痛、肿胀、膝关节打软或次日疼痛明显加重，停止并先做康复评估。',
+    },
+    'R-D3-02': {
+      focus: '提高单腿稳定性和踝关节本体感觉。',
+      steps: [
+        { name: '单腿站立', detail: '扶墙开始，单腿站立 30 秒 × 3 组/侧；身体保持直立。' },
+        { name: '增加难度', detail: '能稳定后闭眼或站软垫；每侧 30 秒 × 3 组。' },
+        { name: '动态进阶', detail: '单腿接球、单腿落地后定格 3 秒；每侧 5 次。' },
+      ],
+      schedule: '每天约 3 分钟；可作为热身的一部分。',
+      progress: '只在上一阶段稳定后再加难度；先闭眼，再软垫，最后动态接球。',
+      caution: '旁边留出扶墙/椅子；出现锐痛、明显晃动失控或头晕就停止。',
+    },
+    'R-D3-03': {
+      focus: '增加踝背屈和腘绳肌柔韧性。',
+      steps: [
+        { name: '靠墙踝背屈', detail: '脚尖离墙，膝盖向墙面方向前移，脚跟不离地；10 次 × 2 组/侧。' },
+        { name: '动态直腿摆', detail: '扶墙站稳，腿伸直前后摆动；12 次 × 2 组/侧。' },
+        { name: '最伟大拉伸', detail: '弓步向前，手肘靠近地面，再向上旋转打开；5 次/侧。' },
+      ],
+      schedule: '每次热身前做，约 3—5 分钟。',
+      progress: '不痛范围内逐渐增加活动幅度；不要弹震、不要强压。',
+      caution: '出现明显牵拉痛、麻木或关节肿胀时停止，不要硬压。',
+    },
+    'R-D3-04': {
+      focus: '减少左右侧力量差，避免强侧代偿。',
+      steps: [
+        { name: '换成单侧动作', detail: '单腿蹲、单腿硬拉、单腿上台阶，替换对应的双腿动作。' },
+        { name: '弱侧先做', detail: '弱侧先做，且多做 1—2 组；两侧次数相同，不要用强侧补弱侧。' },
+        { name: '6 周后复测', detail: '保持 6 周，再复测左右力量或围度差。' },
+      ],
+      schedule: '每周 2—3 次，放在力量训练里。',
+      progress: '从徒手或可扶稳开始；动作稳定后增加负重或次数。',
+      caution: '膝内扣、疼痛或动作明显变形时降低难度；不要带痛加重量。',
+    },
+    'R-D3-05': {
+      focus: '提高后半程耐力与疲劳下的动作控制。',
+      steps: [
+        { name: '间歇跑', detail: '4 组 × 4 分钟高强度跑，组间 3 分钟慢跑；刚开始可先做 2 组。' },
+        { name: '疲劳后技术', detail: '训练末尾加 10 分钟传球、变向等技术练习。' },
+        { name: '观察动作', detail: '疲劳后如果动作明显变形，下一组减量或提前结束。' },
+      ],
+      schedule: '每周 1 次；不要安排在比赛前一天。',
+      progress: '先保证动作质量，再增加组数或速度；不要一次把强度拉满。',
+      caution: '有胸痛、眩晕、关节痛或明显疲劳时停止；伤后复出前先做评估。',
+    },
+    'R-D4-01': {
+      focus: '用结构化动态热身进入训练状态。',
+      steps: [
+        { name: '慢跑', detail: '慢跑 3 分钟，让心率和体温上来。' },
+        { name: '动态拉伸', detail: '踝、髋、大腿后侧动态拉伸 5 分钟。' },
+        { name: '激活', detail: '臀桥、弹力带侧走各 3 分钟，唤醒臀中肌和髋部。' },
+        { name: '渐进加速', detail: '逐渐加速跑 3 组，逐步接近比赛速度。' },
+      ],
+      schedule: '每次训练/比赛前，共 10—15 分钟。',
+      progress: '先增加动作幅度，再增加变向和加速；静态拉伸放在赛后。',
+      caution: '热身中某处出现锐痛或不适，不要硬上；先调整或停止。',
+    },
+    'R-D4-02': {
+      focus: '帮助心率和肌肉张力在赛后恢复。',
+      steps: [
+        { name: '慢走', detail: '慢走 3 分钟，让心率逐渐降下来。' },
+        { name: '静态拉伸', detail: '腘绳肌、股四头肌、小腿各 30 秒 × 2 组。' },
+        { name: '补水加餐', detail: '补水并补充一份含蛋白质的加餐。' },
+      ],
+      schedule: '每次训练/比赛后，尽量在 2 小时内完成。',
+      progress: '这是恢复流程，不需要加量；重点是每次坚持做。',
+      caution: '当天不饮酒；若赛后出现肿胀、锐痛，先评估而不是只做拉伸。',
+    },
+    'R-D6-01': {
+      focus: '训练急停、侧向制动和单腿落地稳定。',
+      steps: [
+        { name: '10 米加速急停', detail: '加速 10 米后急停，6 组。' },
+        { name: '侧向滑步急停', detail: '侧向滑步后急停，6 组。' },
+        { name: '单腿落地定格', detail: '单腿落地后定格 3 秒，5 组/侧。' },
+      ],
+      schedule: '每周 2 次；从低速、可预判开始。',
+      progress: '动作稳定后再提高速度、增加反应或不可预判的次数。',
+      caution: '出现膝内扣、落地不稳或疼痛，降低速度/高度；必要时先做动作筛查。',
+    },
+    'R-D6-02': {
+      focus: '把落地改成髋主导、膝盖对线的安静落地。',
+      steps: [
+        { name: '低跳箱落地', detail: '从低跳箱落下，屈髋屈膝，轻轻落地。' },
+        { name: '膝盖对线', detail: '落地时膝盖对准第二脚趾，避免内扣。' },
+        { name: '慢动作自查', detail: '对着镜子或手机慢动作，检查膝外翻和落地声音。' },
+      ],
+      schedule: '每周 2—3 次，可放在神经肌肉热身里。',
+      progress: '先低箱、双脚，再增加高度、单腿和反应性落地。',
+      caution: '膝盖内扣、疼痛或落地声音很重时降低高度；不要一次加太多。',
+    },
+    'R-D6-03': {
+      focus: '把 FIFA 11+ 作为固定热身，提高下肢控制。',
+      steps: [
+        { name: '跑动热身', detail: '慢跑和动态移动，让身体热起来。' },
+        { name: '力量与平衡', detail: '重点做单腿平衡、侧向跳、落地控制。' },
+        { name: '结合球', detail: '加入带球/传球，在移动中保持膝关节对线。' },
+      ],
+      schedule: '每周 2—3 次，作为训练前热身。',
+      progress: '从低强度和少量跳跃开始，逐渐增加跳的次数和落地反应。',
+      caution: '动作失控或疼痛时降低强度；已有明确伤情先做评估。',
+    },
+  };
+
   function getSampleResult() {
     if (!S.sampleResult) S.sampleResult = evaluate(SAMPLE_ANSWERS);
     return S.sampleResult;
@@ -3001,6 +3198,11 @@ main.wrap{max-width:none;margin:0;padding:0}
   }
 
   function iconForDim(dim) { return DIM_ICON[dim] || DIM_ICON.D6; }
+
+  function trainingGuideLink(rule) {
+    if (!rule || !TRAINING_GUIDES[rule]) return '';
+    return `<a class="train-link" href="#/training/${encodeURIComponent(rule)}">查看具体训练方法 <span aria-hidden="true">→</span></a>`;
+  }
 
   function levelHex(level) {
     return (level && (LEVEL_HEX[level.key] || level.color)) || LEVEL_HEX.mid;
@@ -3141,7 +3343,13 @@ main.wrap{max-width:none;margin:0;padding:0}
     return list.map((a, i) => `<div class="rx">
       <span class="rx-num">${String(i + 1).padStart(2, '0')}</span>
       <span class="rx-ico">${iconForDim(a.dim)}</span>
-      <span class="rx-txt"><b>${esc(a.title)}</b><span>${esc(a.action)}</span></span>
+      <div class="rx-txt">
+        <span class="rx-action">${esc(a.action)}</span>
+        <details class="rx-more">
+          <summary>依据</summary>
+          <div class="rx-why"><b>${esc(a.title)}</b>${a.why ? `<p>${esc(a.why)}</p>` : ''}</div>
+        </details>
+      </div>
       ${a.tag ? `<span class="rx-tag">${esc(a.tag)}</span>` : ''}
     </div>`).join('');
   }
@@ -3222,15 +3430,16 @@ main.wrap{max-width:none;margin:0;padding:0}
         <span class="rp-rx-ico">${iconForDim(a.dim)}</span>
         ${a.tag ? `<span class="rp-rx-tag">${esc(a.tag)}</span>` : ''}
       </div>
-      <h3>${esc(a.title)}</h3>
       <p class="rp-rx-action">${esc(a.action)}</p>
       <details class="rp-fold rp-rx-more">
-        <summary>为什么是这条</summary>
+        <summary>依据</summary>
         <div class="rp-fold-body">
+          <p><b>${esc(a.title || '')}</b></p>
           <p>${esc(a.why || '')}</p>
           <div class="rp-rule-code">${esc(a.rule || '')} · ${esc(a.dim || '')}</div>
         </div>
       </details>
+      ${trainingGuideLink(a.rule)}
     </article>`;
   }
 
@@ -3274,9 +3483,16 @@ main.wrap{max-width:none;margin:0;padding:0}
           <summary>还有 ${secondary.length} 条针对性建议</summary>
           <div class="rp-fold-body">
             ${secondary.map((a) => `<div class="rp-secondary-item">
-              <h4>${iconForDim(a.dim)}${esc(a.title)}${a.tag ? `<span class="rp-rx-tag">${esc(a.tag)}</span>` : ''}</h4>
-              <p>${esc(a.action)}</p>
-              <small>依据：${esc(a.why || '')}</small>
+              <p class="rp-secondary-action">${esc(a.action)}</p>
+              <details class="rp-fold rp-rx-more">
+                <summary>依据</summary>
+                <div class="rp-fold-body">
+                  <p><b>${esc(a.title || '')}</b></p>
+                  <p>${esc(a.why || '')}</p>
+                  <div class="rp-rule-code">${esc(a.rule || '')} · ${esc(a.dim || '')}</div>
+                </div>
+              </details>
+              ${trainingGuideLink(a.rule)}
             </div>`).join('')}
           </div>
         </details>`
@@ -3427,6 +3643,59 @@ main.wrap{max-width:none;margin:0;padding:0}
     });
   }
 
+
+  /* ================= P6 训练指导 ================= */
+  function renderTraining(code) {
+    const guide = code && TRAINING_GUIDES[code];
+    const rule = guide && (ADVICE || []).find((a) => a.rule === code);
+    if (!guide || !rule) {
+      location.hash = '#/help';
+      return;
+    }
+    const view = $('#view-training');
+    if (!view) return;
+    const dim = (QMAP[rule.item] || {}).dim;
+    const dimName = dim && S.cfg.dimensions[dim] ? S.cfg.dimensions[dim].name : '';
+    const steps = guide.steps.map((s) => `<li class="tg-step"><b>${esc(s.name)}</b><p>${esc(s.detail)}</p></li>`).join('');
+    view.innerHTML = `<div class="tg">
+      <a class="tg-back" href="#/help">← 返回建议规则表</a>
+      <div class="tg-head">
+        <span class="tg-kicker">Training guide / 训练指导</span>
+        <h1 class="tg-title">${esc(rule.title)}</h1>
+        <p class="tg-lead">${esc(guide.focus)}</p>
+        <div class="tg-meta">
+          ${rule.tag ? `<span class="chip">${esc(rule.tag)}</span>` : ''}
+          <span class="tg-rule-code">${esc(rule.rule)}</span>
+          ${dimName ? `<span class="tg-source">对应维度：${esc(dimName)}</span>` : ''}
+          <span class="tg-source">对应题项：${esc((QMAP[rule.item] || {}).title || rule.item || '')}</span>
+        </div>
+      </div>
+      <div class="tg-card">
+        <div class="tg-prescription"><span>建议处方</span><p>${esc(rule.action)}</p></div>
+        <h2>具体训练怎么做</h2>
+        <ol class="tg-steps">${steps}</ol>
+        <div class="tg-info-grid">
+          <div class="tg-info"><span>频率与时长</span><p>${esc(guide.schedule)}</p></div>
+          <div class="tg-info"><span>怎么进阶</span><p>${esc(guide.progress)}</p></div>
+          <div class="tg-info"><span>什么时候停</span><p>${esc(guide.caution)}</p></div>
+        </div>
+        <details class="rp-fold tg-why">
+          <summary>为什么这样练</summary>
+          <div class="rp-fold-body">
+            <p>${esc(rule.why || '')}</p>
+            <div class="rp-rule-code">${esc(rule.rule || '')} · ${esc(rule.item || '')}</div>
+          </div>
+        </details>
+      </div>
+      <div class="rp-safety tg-safety"><b>训练中的安全边界：</b>${esc(SAFETY_NOTE || '出现锐痛、肿胀、关节不稳或无法负重，请立即停止并就医。')}</div>
+      <p class="tg-note">本页是一般性训练建议，不替代个体化康复处方。若已有明确损伤、术后、孕期或其他疾病，请先咨询医生或康复师。</p>
+      <div class="tg-actions">
+        <a class="btn-v2 btn-v2-ghost" href="#/help">返回建议规则表</a>
+        <a class="btn-v2 btn-v2-primary" href="#/home">回到首页</a>
+      </div>
+    </div>`;
+  }
+
   function copyText(text) {
     return new Promise((resolve, reject) => {
       if (navigator.clipboard && window.isSecureContext) {
@@ -3564,7 +3833,7 @@ level = 低 0—39 ｜ 中 40—69 ｜ 高 70—100</div>
             <tbody>${g.items.map((r) => `<tr>
               <td class="mono">${esc(r.rule)}</td>
               <td>${esc((QMAP[r.item] || {}).title || r.item)}</td>
-              <td><b>${esc(r.title)}</b><div style="color:var(--muted);margin-top:2px">${esc(r.action)}</div></td>
+              <td><b>${esc(r.title)}</b><div style="color:var(--muted);margin-top:2px">${esc(r.action)}</div>${trainingGuideLink(r.rule)}</td>
             </tr>`).join('')}</tbody>
           </table>
         </div>
